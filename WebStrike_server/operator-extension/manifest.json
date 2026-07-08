@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "WebStrike Operator Relay",
+  "version": "1.2.0",
+  "description": "WebStrike 操作员扩展：接收控制台会话包，在本机新标签复用 Cookie/请求头并打开目标页面。",
+  "permissions": [
+    "alarms",
+    "cookies",
+    "tabs",
+    "scripting",
+    "proxy",
+    "storage",
+    "webRequest",
+    "webRequestAuthProvider",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": []
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "externally_connectable": {
+    "matches": [
+      "http://localhost:*/*",
+      "http://127.0.0.1:*/*",
+      "https://localhost:*/*",
+      "https://127.0.0.1:*/*",
+      "http://*/*",
+      "https://*/*"
+    ]
+  }
+}

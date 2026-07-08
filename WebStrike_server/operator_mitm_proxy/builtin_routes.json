@@ -1,0 +1,70 @@
+{
+  "_comment": "内置直出/Agent-only 规则 — 被 routing_policy.py 加载",
+
+  "agent_only_suffixes": [
+    ".local", ".lan", ".internal", ".intranet", ".corpnet"
+  ],
+  "agent_only_hosts": [
+    "localhost", "127.0.0.1", "::1"
+  ],
+
+  "direct_suffixes": [
+    ".gstatic.com",
+    ".googleapis.com",
+    ".googleusercontent.com",
+    ".ggpht.com",
+    ".jsdelivr.net",
+    ".aspnetcdn.com",
+    ".azureedge.net",
+    ".akamaized.net",
+    ".akamai.net",
+    ".akamaihd.net",
+    ".cloudfront.net",
+    ".cloudflare.com",
+    ".fastly.net",
+    ".fastlylb.net",
+    ".edgecastcdn.net",
+    ".azurefd.net",
+    ".msecnd.net",
+    ".bootstrapcdn.com",
+    ".stackpathcdn.com",
+    ".imgix.net",
+    ".twimg.com",
+    ".fbcdn.net",
+    ".cdninstagram.com",
+    ".pinimg.com",
+    ".wp.com",
+    ".gravatar.com",
+    ".typekit.net",
+    ".fontsgeek.com",
+    ".cdn.office.net",
+    ".sfx.ms",
+    ".res.cdn.office.net",
+    ".aadcdn.msftauth.net",
+    ".bdstatic.com",
+    ".bdimg.com",
+    ".cdn.bcebos.com",
+    ".baidu.com",
+    ".s-microsoft.com",
+    ".store-images.s-microsoft.com",
+    ".static.microsoft",
+    ".cdn-apple.com",
+    ".vidyard.com"
+  ],
+  "direct_hosts": [
+    "fonts.gstatic.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com",
+    "ajax.aspnetcdn.com",
+    "ajax.microsoft.com",
+    "code.jquery.com",
+    "stackpath.bootstrapcdn.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.fontawesome.com",
+    "fonts.googleapis.com",
+    "cdn.bootcdn.net",
+    "lib.baomitu.com",
+    "cdn.staticfile.org"
+  ]
+}

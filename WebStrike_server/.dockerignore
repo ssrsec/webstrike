@@ -1,0 +1,38 @@
+# 减少 Docker 构建上下文，避免把缓存/环境/密钥送进 daemon
+# 注意：不要排除 Dockerfile 实际 COPY 的内容
+#   - backend/dist（server 镜像 COPY）
+#   - backend/data/geoip/*.mmdb（server 镜像 COPY）
+#   - agent/、scripts/pack-agent.mjs、frontend/ 源码（nginx 镜像构建前端）
+#   - operator-extension/、operator_mitm_proxy/、deploy/
+
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.egg-info/
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.md
+
+# Python 环境与缓存
+backend/venv/
+backend/.venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+
+# 运行期数据 / 密钥 / 本地配置（backend/dist 已含进镜像所需的 data/keys）
+backend/.data/
+backend/data/keys/*.pem
+backend/.env
+
+# Node
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+
+# 离线部署产物
+release/

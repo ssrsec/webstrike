@@ -1,0 +1,14 @@
+fastapi==0.115.0
+python-multipart>=0.0.9
+uvicorn[standard]==0.32.0
+gunicorn==23.0.0
+motor==3.6.0
+pymongo>=4.6.0,<5.0.0
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+bcrypt==4.2.1
+PyJWT[crypto]==2.9.0
+cryptography==43.0.3
+geoip2>=4.8.0
+crx3==0.0.4

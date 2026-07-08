@@ -1,0 +1,70 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+.hypothesis/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# ---------- Node ----------
+node_modules/
+.vite/
+.npm/
+
+# ---------- 构建产物 ----------
+# 后端代码暂存（install.sh / export_release.sh 生成，进镜像用）
+WebStrike_server/backend/dist/
+# 前端构建产物（nginx 镜像从源码构建，无需入库）
+WebStrike_server/frontend/dist/
+# Agent 源码压缩产物（pack-agent.mjs 生成，构建时自动产出）
+WebStrike_server/agent/packed/
+# 离线部署包导出目录
+WebStrike_server/release/
+release/
+
+# ---------- 运行期数据 / 密钥（切勿入库）----------
+# operator MITM 代理运行时生成的 CA 证书与私钥
+WebStrike_server/cert/
+WebStrike_server/backend/.data/
+WebStrike_server/backend/data/keys/*.pem
+WebStrike_server/backend/data/geoip/*.mmdb
+*.lic
+
+# ---------- 环境与本地配置 ----------
+.env
+.env.*
+!.env.example
+WebStrike_server/deploy/.env
+
+# ---------- Go ----------
+go-sideload/dist/
+go-export-extensions/dist/
+# Go 测试/覆盖率产物（注意：不能忽略 *.exe，go-sideload 内嵌的 sideload_windows_*.exe 模板须入库）
+*.test
+*.out
+
+# ---------- IDE / 编辑器 / 本地工具 ----------
+.idea/
+.vscode/
+.claude/settings.local.json
+*.swp
+*.swo
+*~
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 日志 ----------
+*.log
+logs/

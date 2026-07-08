@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "require_no_cookie": true,
+  "reject_authorization": true,
+  "fallback_to_agent_on_direct_failure": true,
+  "log_direct_decisions": false,
+  "agent_only_hosts": [],
+  "agent_only_suffixes": [],
+  "direct_hosts": [],
+  "direct_suffixes": [],
+
+  "noise_hosts": ["content-autofill.googleapis.com", "ogs.google.com"],
+  "noise_host_suffixes": [".some-analytics.com"],
+  "noise_path_markers": ["/custom-telemetry"]
+}

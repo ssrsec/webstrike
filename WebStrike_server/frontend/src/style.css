@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Agent 远程搜索下拉：teleport 到 body + 单行省略，避免卡片 overflow 裁切多行 */
+.agent-select-dropdown.el-popper,
+.agent-select-dropdown {
+  z-index: 3000 !important;
+}
+.agent-select-dropdown .el-select-dropdown__wrap {
+  max-height: 400px;
+}
+.agent-select-dropdown .el-select-dropdown__item {
+  height: auto !important;
+  min-height: 32px !important;
+  line-height: 1.35 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}

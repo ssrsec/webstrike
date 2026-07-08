@@ -1,0 +1,74 @@
+# 生产：在 WebStrike 目录执行 ./install.sh 或 ./install.sh build
+
+networks:
+  webstrike_network:
+    name: webstrike_network
+    driver: bridge
+
+volumes:
+  webstrike_mongo_data:
+    name: webstrike_mongo_data
+  webstrike_console_tls:
+    name: webstrike_console_tls
+
+services:
+  webstrike_db:
+    build:
+      context: ..
+      dockerfile: deploy/webstrike_mongo.Dockerfile
+    image: webstrike_db:latest
+    container_name: webstrike_db
+    restart: unless-stopped
+    networks:
+      - webstrike_network
+    volumes:
+      - webstrike_mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: webstrike
+
+  webstrike_server:
+    build:
+      context: ..
+      dockerfile: deploy/webstrike_server.Dockerfile
+    image: webstrike_server:latest
+    container_name: webstrike_server
+    restart: unless-stopped
+    # 宿主机与容器内同一端口号（默认 8080）
+    ports:
+      - "${WEBSTRIKE_AGENT_PORT:-8080}:${WEBSTRIKE_AGENT_PORT:-8080}"
+    networks:
+      - webstrike_network
+    environment:
+      MONGODB_HOST: webstrike_db
+      MONGODB_PORT: "27017"
+      MONGODB_DB_NAME: webstrike
+      WEBSTRIKE_AGENT_PORT: ${WEBSTRIKE_AGENT_PORT:-8080}
+      # 须为 1：与 WebSocket Hub 同进程，否则实时控制/截图会随机 agent_ws_offline
+      WEB_CONCURRENCY: "1"
+      # 与 config 默认一致；可覆盖为容器内其他挂载路径
+      EXTENSION_CRX_PRIVATE_KEY_PATH: data/keys/extension.pem
+      WEBSTRIKE_LOG_LEVEL: ${WEBSTRIKE_LOG_LEVEL:-INFO}
+    depends_on:
+      - webstrike_db
+
+  webstrike_nginx:
+    build:
+      context: ..
+      dockerfile: deploy/webstrike_nginx.Dockerfile
+    image: webstrike_nginx:latest
+    container_name: webstrike_nginx
+    restart: unless-stopped
+    networks:
+      - webstrike_network
+    environment:
+      WEBSTRIKE_CONSOLE_PORT: ${WEBSTRIKE_CONSOLE_PORT:-65535}
+      WEBSTRIKE_AGENT_PORT: ${WEBSTRIKE_AGENT_PORT:-8080}
+      # install.sh 在 Linux 上自动探测默认路由源 IP 写入证书 SAN；多网卡或探测不准时可 export WEBSTRIKE_TLS_SAN_IP=你的访问用IP
+      WEBSTRIKE_TLS_SAN_IP: ${WEBSTRIKE_TLS_SAN_IP:-}
+    volumes:
+      - webstrike_console_tls:/etc/nginx/tls
+    # 控制台：HTTPS（自签）；与容器内端口一致
+    ports:
+      - "${WEBSTRIKE_CONSOLE_PORT:-65535}:${WEBSTRIKE_CONSOLE_PORT:-65535}"
+    depends_on:
+      - webstrike_server
